@@ -58,11 +58,11 @@
 
 - title: "Least-Squares Reconstruction of Floquet-Form Surrogates for Discrete-Time LTP Systems"
   authors: "**Onurcan Yılmaz**, İsmail Uyanık"
-  venue: "Preprint, 2026"
+  venue: "Accepted for publication in Signal, Image and Video Processing"
   year: 2026
   type: preprint
   author_position: 1
-  badge: "Preprint"
+  badge: "SIVP · Preprint"
   links:
     preprint: "/assets/pdf/floquet-form-surrogates-preprint.pdf"
 
