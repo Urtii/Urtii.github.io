@@ -4,7 +4,7 @@ title: Publications
 permalink: /publications/
 ---
 
-<div class="container publications-section">
+<div class="container page-container publications-section">
 
   <header class="page-header">
     <h1 class="page-title">Publications</h1>
@@ -31,6 +31,10 @@ permalink: /publications/
       Conference Papers
     </label>
     <label class="pub-filter__option">
+      <input type="checkbox" class="pub-filter__checkbox" value="preprint" checked>
+      Preprints
+    </label>
+    <label class="pub-filter__option">
       <input type="checkbox" class="pub-filter__checkbox" value="abstract">
       Abstracts
     </label>
@@ -43,79 +47,42 @@ permalink: /publications/
   {% comment %}
     Group publications by year (descending) using the `year` field.
     Within each year, entries are bucketed by `type` in a fixed priority
-    order (thesis > journal > conference > abstract > poster), and within
-    each bucket sorted by `author_position` ascending (first author first).
+    order (thesis > journal > conference > preprint > abstract > poster),
+    and within each bucket ordered by `author_position` ascending (first
+    author first). Entries that share an author_position keep the order they
+    have in _data/publications.yml; entries with no author_position come
+    last in their bucket. The entries themselves are never run through
+    Liquid's `sort` (it is not stable), only the list of years and the list
+    of positions are, so the order is the same on every build.
     No custom plugins needed — pure Liquid.
 
-    Each <li class="pub-item"> carries data-type="{{ pub.type }}" so the
-    filter checkboxes above can show/hide it client-side. Items with
-    type: thesis are exempt from filtering (see main.js) and always show.
+    Each card carries data-type="{{ pub.type }}" so the filter checkboxes
+    above can show/hide it client-side. Items with type: thesis are exempt
+    from filtering (see main.js) and always show.
   {% endcomment %}
 
-  {% assign sorted_pubs = site.data.publications | sort: "year" | reverse %}
-  {% assign years = sorted_pubs | map: "year" | uniq %}
-  {% assign type_priority = "thesis,journal,conference,abstract,poster" | split: "," %}
+  {% assign years = site.data.publications | map: "year" | uniq | sort | reverse %}
+  {% assign type_priority = "thesis,journal,conference,preprint,abstract,poster" | split: "," %}
 
   {% for year in years %}
   <div class="pub-year-group">
     <h2 class="pub-year-heading">{{ year }}</h2>
 
     <ul class="pub-list" role="list">
-      {% assign year_pubs = sorted_pubs | where: "year", year %}
+      {% assign year_pubs = site.data.publications | where: "year", year %}
       {% for pub_type in type_priority %}
-        {% assign type_pubs = year_pubs | where: "type", pub_type | sort: "author_position" %}
-        {% for pub in type_pubs %}
-        <li class="pub-item" data-type="{{ pub.type }}">
-
-          <div class="pub-main">
-            <p class="pub-title">{{ pub.title }}</p>
-            <p class="pub-authors">{{ pub.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-            <p class="pub-venue">{{ pub.venue }}</p>
-
-            <!-- Action links row -->
-            {% if pub.links %}
-            <div class="pub-links">
-              {% if pub.links.paper and pub.links.paper != "" %}
-              <a class="btn btn--outline btn--sm"
-                 href="{{ pub.links.paper }}"
-                 target="_blank" rel="noopener noreferrer">
-                Paper
-              </a>
-              {% endif %}
-
-              {% if pub.links.poster and pub.links.poster != "" %}
-              <a class="btn btn--outline btn--sm"
-                 href="{{ pub.links.poster }}"
-                 target="_blank" rel="noopener noreferrer">
-                Poster
-              </a>
-              {% endif %}
-
-              {% if pub.links.slides and pub.links.slides != "" %}
-              <a class="btn btn--outline btn--sm"
-                 href="{{ pub.links.slides }}"
-                 target="_blank" rel="noopener noreferrer">
-                Slides
-              </a>
-              {% endif %}
-
-              {% if pub.links.code and pub.links.code != "" %}
-              <a class="btn btn--ghost btn--sm"
-                 href="{{ pub.links.code }}"
-                 target="_blank" rel="noopener noreferrer">
-                Code
-              </a>
-              {% endif %}
-            </div>
-            {% endif %}
-          </div>
-
-          <!-- Optional badge (e.g. venue shorthand) -->
-          {% if pub.badge and pub.badge != "" %}
-          <span class="pub-badge">{{ pub.badge }}</span>
-          {% endif %}
-
-        </li>
+        {% assign type_pubs = year_pubs | where: "type", pub_type %}
+        {% assign ranked_pubs = type_pubs | where_exp: "p", "p.author_position" %}
+        {% assign unranked_pubs = type_pubs | where_exp: "p", "p.author_position == nil" %}
+        {% assign positions = ranked_pubs | map: "author_position" | uniq | sort %}
+        {% for position in positions %}
+          {% assign position_pubs = ranked_pubs | where: "author_position", position %}
+          {% for pub in position_pubs %}
+            {% include publication.html pub=pub %}
+          {% endfor %}
+        {% endfor %}
+        {% for pub in unranked_pubs %}
+          {% include publication.html pub=pub %}
         {% endfor %}
       {% endfor %}
     </ul>

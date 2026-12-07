@@ -25,7 +25,8 @@ urtii.github.io/
 │   ├── footer.html           # Footer with social icons
 │   ├── social_icons.html     # Social link row (used on Home)
 │   ├── teaching.html         # Teaching content (used on the Teaching page)
-│   └── awards.html           # Awards content (used on the Awards page)
+│   ├── awards.html           # Awards content (used on the Awards page)
+│   └── publication.html      # One publication card (used by publications.md)
 │
 ├── _layouts/
 │   ├── default.html         # Base template (nav + footer)
@@ -46,7 +47,8 @@ urtii.github.io/
 │   │   └── profile.jpg      # Profile photo
 │   └── pdf/
 │       ├── cv.pdf                # CV, linked from the "View CV" nav button
-│       └── trc2026-poster.pdf    # Poster PDF linked from a publications entry
+│       ├── trc2026-poster.pdf    # Poster PDF linked from a publications entry
+│       └── ifac2026-*.pdf, *-preprint.pdf   # Preprint PDFs, linked via `links.preprint`
 │
 ├── index.md                 # Home page (bio text)
 ├── publications.md          # Publications page (papers, abstracts, posters, thesis)
@@ -92,7 +94,7 @@ tagline: "Research Assistant · Electrical & Electronics Engineering · Hacettep
 
 author:
   name:            "Onurcan Yılmaz"
-  email:           "onurcan@hacettepe.edu.tr"
+  email:           "oyilmaz@ee.hacettepe.edu.tr"
   avatar:          "/assets/img/profile.jpg"
   github:          "Urtii"
   linkedin:        "yilmaz-onurcan"
@@ -121,12 +123,13 @@ block, newest entries at the top of their year group:
   authors: "**Onurcan Yılmaz**, Co-Author One, Co-Author Two"
   venue: "Proceedings of Conference Name (CONF), 2025"
   year: 2025
-  type: conference             # journal | conference | abstract | poster | thesis
+  type: conference             # journal | conference | preprint | abstract | poster | thesis
   author_position: 1           # 1-indexed position of Onurcan Yılmaz in `authors`
   badge: "CONF 2025"           # optional short label, e.g. an award
   links:
     paper:  "https://doi.org/xx.xxxx/xxxxx"
     code:   "https://github.com/you/repo"
+    preprint: "/assets/pdf/your-preprint.pdf"   # optional, e.g. a local PDF
     poster: "/assets/pdf/your-poster.pdf"   # optional, e.g. a local PDF
     slides: "https://link-to-slides.com"    # optional
 ```
@@ -135,16 +138,26 @@ block, newest entries at the top of their year group:
 - Wrap **Onurcan Yılmaz** in `**double asterisks**` to bold it in the authors line.
 - The `year` integer controls the grouping header on the page (newest first).
 - `type` drives the filter checkboxes on `/publications/` (Journal Articles /
-  Conference Papers checked by default, Abstracts / Posters unchecked). Use
-  `thesis` for entries that should always render regardless of which
-  checkboxes are ticked — there's no checkbox for it, by design, since
-  there's only one.
+  Conference Papers / Preprints checked by default, Abstracts / Posters
+  unchecked). Use `thesis` for entries that should always render regardless
+  of which checkboxes are ticked — there's no checkbox for it, by design,
+  since there's only one.
 - Within each year, entries are grouped by `type` in a fixed priority order —
-  thesis > journal > conference > abstract > poster — and within each group,
-  sorted by `author_position` ascending (first-author work leads). This
-  ordering is handled entirely in `publications.md`'s Liquid template; you
-  only need to set `type` and `author_position` correctly on each entry.
-- `badge`, and every key under `links` (`paper`, `code`, `poster`, `slides`)
+  thesis > journal > conference > preprint > abstract > poster — and within
+  each group, ordered by `author_position` ascending (first-author work
+  leads). Entries with the same `author_position` keep the order they have in
+  `publications.yml`, so you can reorder ties by moving the block up or down;
+  an entry with no `author_position` goes last in its group. This ordering is
+  handled entirely in `publications.md`'s Liquid template; each card is
+  rendered by `_includes/publication.html`.
+- **Preprints:** put the PDF in `assets/pdf/` and link it with
+  `links.preprint` (the button reads "Preprint"). A good badge is
+  `"IFAC WC 2026 · Preprint"` or just `"Preprint"`. When the paper is
+  published, change `type` to `conference`/`journal`, update `venue` and
+  `badge`, add the DOI under `links.paper`, and keep the `preprint` link.
+  The CV (`assets/pdf/cv.tex`, local-only) has a matching **PREPRINTS**
+  section — rebuild `cv.pdf` after editing it.
+- `badge`, and every key under `links` (`paper`, `preprint`, `code`, `poster`, `slides`)
   are optional — omit any field you don't need and its corresponding button
   will not appear. `poster`/`slides` work for any `type`, not just
   `type: poster` — e.g. a conference paper can still link the slide deck you
@@ -239,6 +252,20 @@ Both `assets/css/style.css` and `assets/js/main.js` are loaded with a
 `?v={{ site.time | date: '%s' }}` cache-busting query string, so every
 rebuild forces browsers to fetch the current version instead of serving a
 stale cached copy.
+
+---
+
+## Page Titles, SEO & Favicon
+
+`_includes/head.html` leaves the `<title>`, description, canonical URL, Open
+Graph and Twitter tags entirely to `jekyll-seo-tag` (so each appears exactly
+once). A page's tab title comes from its front-matter `title:`; the home page
+has none on purpose, so it shows the site name plus tagline. Add
+`description:` to a page's front matter to override the default description.
+
+The favicon is an inline SVG data URI in `head.html` (an accent-coloured tile
+with "OY"), so there is no icon file to go missing. To use your own, drop it
+in `assets/img/` and point the `<link rel="icon">` at it.
 
 ---
 

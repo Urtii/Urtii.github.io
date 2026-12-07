@@ -2,16 +2,20 @@
 # publications.yml — ordered newest first
 # Bold **Onurcan Yılmaz** is processed by markdownify in the template.
 #
-# type: journal | conference | abstract | poster | thesis
+# type: journal | conference | preprint | abstract | poster | thesis
 #   Drives the filter checkboxes on /publications/. "thesis" entries
 #   are not filterable — they always render regardless of checkbox state.
 #   Within each year, entries are grouped by type in a fixed priority
-#   order: thesis > journal > conference > abstract > poster.
+#   order: thesis > journal > conference > preprint > abstract > poster.
+#   When a preprint is published, switch its type to conference/journal,
+#   update venue + badge, add the DOI under `paper`, and keep `preprint`.
 #
 # author_position: 1-indexed position of Onurcan Yılmaz in `authors`.
 #   Within the same type (and year), lower author_position sorts first.
+#   Entries with the same author_position keep the order they have in
+#   this file, so you control ties by moving the block up or down.
 #
-# links: paper | code | slides | poster
+# links: paper | preprint | code | slides | poster
 #   All optional — omit any key and its button simply won't render.
 #   No `bibtex` field — cite from the DOI/paper link instead of a
 #   hand-generated (and possibly wrong) BibTeX block.
@@ -52,6 +56,46 @@
   links:
     paper: "https://doi.org/10.1109/SIU71813.2026.11636672"
 
+- title: "Least-Squares Reconstruction of Floquet-Form Surrogates for Discrete-Time LTP Systems"
+  authors: "**Onurcan Yılmaz**, İsmail Uyanık"
+  venue: "Preprint, 2026"
+  year: 2026
+  type: preprint
+  author_position: 1
+  badge: "Preprint"
+  links:
+    preprint: "/assets/pdf/floquet-form-surrogates-preprint.pdf"
+
+- title: "A Unified Framework for Identifying Floquet-Equivalent Models of Linear Discrete-Time Periodic Systems"
+  authors: "**Onurcan Yılmaz**, Serkan Sarıtaş, M. Mert Ankaralı, İsmail Uyanık"
+  venue: "Accepted at the 23rd IFAC World Congress, Busan, Republic of Korea, August 23–28, 2026"
+  year: 2026
+  type: preprint
+  author_position: 1
+  badge: "IFAC WC 2026 · Preprint"
+  links:
+    preprint: "/assets/pdf/ifac2026-floquet-equivalent-models.pdf"
+
+- title: "Real-Time Decomposition of Active Sensing and Tracking Motions via a Structure-Aware Filtering Framework"
+  authors: "Emin Yusuf Aydın, **Onurcan Yılmaz**, Mustafa Öztürk, Hasan Doğan, İsmail Uyanık"
+  venue: "Accepted at the 23rd IFAC World Congress, Busan, Republic of Korea, August 23–28, 2026"
+  year: 2026
+  type: preprint
+  author_position: 2
+  badge: "IFAC WC 2026 · Preprint"
+  links:
+    preprint: "/assets/pdf/ifac2026-active-sensing-decomposition.pdf"
+
+- title: "An Embedded Coupled-Motor Platform for Reproducible Experiments on Linear Time-Periodic Systems"
+  authors: "Sudenur Karaçam, **Onurcan Yılmaz**, İsmail Uyanık"
+  venue: "Accepted at the 23rd IFAC World Congress, Busan, Republic of Korea, August 23–28, 2026"
+  year: 2026
+  type: preprint
+  author_position: 2
+  badge: "IFAC WC 2026 · Preprint"
+  links:
+    preprint: "/assets/pdf/ifac2026-coupled-motor-ltp-platform.pdf"
+
 - title: "A Unified Framework for Identifying Floquet-Equivalent Models of Linear Discrete-Time Periodic Systems"
   authors: "**Onurcan Yılmaz**, İsmail Uyanık"
   venue: "7th Turkish Robotics Conference, Koç University, İstanbul, Türkiye — Poster ID 116"
@@ -84,7 +128,9 @@
   links:
     paper: "https://izlik.org/JA56NC87CK"
 
-- title: "Sensor Fusion and Mapping on a 4-Legged Robot System with 3D LiDAR"
+# Official thesis title (English). Turkish title, for reference:
+# "4 Bacaklı Robot Sistemi Üzerinde 3D LiDAR ile Sensör Füzyonu ve Haritalama"
+- title: "Sensor Fusion and Mapping on a 4 Legged Robot System with 3D LiDAR"
   authors: "**Onurcan Yılmaz**"
   venue: "M.S. Thesis, Hacettepe University, Ankara, Turkey, February 2025"
   year: 2025
