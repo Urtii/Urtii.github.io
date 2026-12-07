@@ -482,12 +482,6 @@ hr {
 /* ============================================================
    6b. AWARDS
    ============================================================ */
-.awards-section {
-  background: var(--color-bg-alt);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-12) 0 var(--space-14);
-}
-
 .award-list {
   display: flex;
   flex-direction: column;
@@ -641,10 +635,6 @@ hr {
 /* ============================================================
    8. PUBLICATIONS
    ============================================================ */
-.publications-section {
-  padding: var(--space-4) 0 var(--space-16);
-}
-
 .pub-year-group {
   margin-bottom: var(--space-10);
 }
@@ -894,12 +884,6 @@ hr {
 /* ============================================================
    11b. TEACHING
    ============================================================ */
-.teaching-section {
-  background: var(--color-bg-alt);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-12) 0 var(--space-14);
-}
-
 .teaching-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

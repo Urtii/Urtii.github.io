@@ -1,5 +1,5 @@
 /* ============================================================
-   main.js — Dark mode toggle + mobile nav
+   main.js — Dark mode toggle, mobile nav, publications filter
    ============================================================ */
 
 (function () {
@@ -8,41 +8,62 @@
   /* ----------------------------------------------------------
      1. Dark / Light mode
      ---------------------------------------------------------- */
-  var html       = document.documentElement;
-  var toggleBtn  = document.getElementById('theme-toggle');
+  var html        = document.documentElement;
+  var toggleBtn   = document.getElementById('theme-toggle');
   var STORAGE_KEY = 'color-scheme';
+
+  // localStorage can throw (private windows, blocked site data). That must
+  // never break the toggle itself, so every access goes through these.
+  function readSaved() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+
+  function saveTheme(theme) {
+    try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) { /* ignore */ }
+  }
 
   function currentTheme() {
     return html.getAttribute('data-theme') || 'light';
   }
 
-  function applyTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
+  function updateToggleLabel() {
     if (toggleBtn) {
       toggleBtn.setAttribute(
         'aria-label',
-        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+        currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
       );
     }
   }
 
+  // `persist` is true only for an explicit user choice (the toggle button).
+  function applyTheme(theme, persist) {
+    html.setAttribute('data-theme', theme);
+    if (persist) saveTheme(theme);
+    updateToggleLabel();
+  }
+
   // The inline <script> in <head> already applied the saved preference.
-  // Here we just wire up the button click.
+  // Here we just sync the button label and wire up the click.
+  updateToggleLabel();
+
   if (toggleBtn) {
     toggleBtn.addEventListener('click', function () {
-      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
     });
   }
 
-  // Also respond to OS-level preference changes at runtime
+  // Also respond to OS-level preference changes at runtime.
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener('change', function (e) {
-    // Only follow OS changes if the user has not explicitly set a preference
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      applyTheme(e.matches ? 'dark' : 'light');
-    }
-  });
+  function onSystemThemeChange(e) {
+    // Follow the OS only while the user has not made an explicit choice,
+    // and don't store the OS-driven value as if it were their choice.
+    if (!readSaved()) applyTheme(e.matches ? 'dark' : 'light', false);
+  }
+  if (mq.addEventListener) {
+    mq.addEventListener('change', onSystemThemeChange);
+  } else if (mq.addListener) {
+    mq.addListener(onSystemThemeChange); // Safari < 14
+  }
 
 
   /* ----------------------------------------------------------
@@ -52,40 +73,33 @@
   var navMenu   = document.getElementById('nav-menu');
 
   if (navToggle && navMenu) {
-    navToggle.addEventListener('click', function () {
-      var isOpen = navMenu.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
+    var bars = navToggle.querySelectorAll('.hamburger-bar');
 
-      // Animate hamburger → X
-      var bars = navToggle.querySelectorAll('.hamburger-bar');
-      if (isOpen) {
-        bars[0].style.transform = 'translateY(8px) rotate(45deg)';
-        bars[1].style.opacity   = '0';
-        bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
-      } else {
-        bars[0].style.transform = '';
-        bars[1].style.opacity   = '';
-        bars[2].style.transform = '';
-      }
+    // Single place that opens/closes the menu AND keeps the hamburger ↔ X
+    // icon in sync, so no close path can leave the icon stuck as an X.
+    var setMenuOpen = function (open) {
+      navMenu.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      bars[0].style.transform = open ? 'translateY(8px) rotate(45deg)'   : '';
+      bars[1].style.opacity   = open ? '0'                               : '';
+      bars[2].style.transform = open ? 'translateY(-8px) rotate(-45deg)' : '';
+    };
+
+    navToggle.addEventListener('click', function () {
+      setMenuOpen(!navMenu.classList.contains('is-open'));
     });
 
     // Close menu when a nav link is clicked (mobile UX)
     navMenu.querySelectorAll('.nav-link, .btn').forEach(function (el) {
       el.addEventListener('click', function () {
-        navMenu.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        var bars = navToggle.querySelectorAll('.hamburger-bar');
-        bars[0].style.transform = '';
-        bars[1].style.opacity   = '';
-        bars[2].style.transform = '';
+        setMenuOpen(false);
       });
     });
 
     // Close menu on outside click
     document.addEventListener('click', function (e) {
       if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-        navMenu.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
+        setMenuOpen(false);
       }
     });
   }

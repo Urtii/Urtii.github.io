@@ -1,6 +1,5 @@
 ---
 layout: home
-title: Home
 ---
 
 I am a PhD student and Research Assistant in the
@@ -19,8 +18,8 @@ Alongside these, I contribute to neuromechanics research studying the
 sensorimotor dynamics of weakly electric fish. See [Publications](/publications/) for papers.
 
 I completed my M.S. at Hacettepe University in February 2025, with a thesis
-on sensor fusion and mapping using 3D LiDAR odometry on a quadruped robot
-platform, and spent part of that time as a Research Engineer with Turkcell's
+on sensor fusion and mapping on a 4-legged robot system with 3D LiDAR,
+and spent part of that time as a Research Engineer with Turkcell's
 5G VATS team, integrating LiDAR and stereo sensing on a quadruped robot.
 
 Outside the lab, I build robotics side-projects for fun — a passive dynamic walker reconstruction, and

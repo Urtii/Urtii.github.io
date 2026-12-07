@@ -1,0 +1,65 @@
+{% comment %}
+  One publication card, used by publications.md.
+  Call it with: include publication.html, pub set to a _data/publications.yml entry.
+  Every link key (paper, preprint, poster, slides, code) and the badge are optional.
+{% endcomment %}
+{% assign pub = include.pub %}
+<li class="pub-item" data-type="{{ pub.type }}">
+
+  <div class="pub-main">
+    <p class="pub-title">{{ pub.title }}</p>
+    <p class="pub-authors">{{ pub.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    <p class="pub-venue">{{ pub.venue }}</p>
+
+    <!-- Action links row -->
+    {% if pub.links %}
+    <div class="pub-links">
+      {% if pub.links.paper and pub.links.paper != "" %}
+      <a class="btn btn--outline btn--sm"
+         href="{{ pub.links.paper }}"
+         target="_blank" rel="noopener noreferrer">
+        Paper
+      </a>
+      {% endif %}
+
+      {% if pub.links.preprint and pub.links.preprint != "" %}
+      <a class="btn btn--outline btn--sm"
+         href="{{ pub.links.preprint }}"
+         target="_blank" rel="noopener noreferrer">
+        Preprint
+      </a>
+      {% endif %}
+
+      {% if pub.links.poster and pub.links.poster != "" %}
+      <a class="btn btn--outline btn--sm"
+         href="{{ pub.links.poster }}"
+         target="_blank" rel="noopener noreferrer">
+        Poster
+      </a>
+      {% endif %}
+
+      {% if pub.links.slides and pub.links.slides != "" %}
+      <a class="btn btn--outline btn--sm"
+         href="{{ pub.links.slides }}"
+         target="_blank" rel="noopener noreferrer">
+        Slides
+      </a>
+      {% endif %}
+
+      {% if pub.links.code and pub.links.code != "" %}
+      <a class="btn btn--ghost btn--sm"
+         href="{{ pub.links.code }}"
+         target="_blank" rel="noopener noreferrer">
+        Code
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Optional badge (e.g. venue shorthand) -->
+  {% if pub.badge and pub.badge != "" %}
+  <span class="pub-badge">{{ pub.badge }}</span>
+  {% endif %}
+
+</li>
