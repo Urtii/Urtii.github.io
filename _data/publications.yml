@@ -58,13 +58,13 @@
 
 - title: "Least-Squares Reconstruction of Floquet-Form Surrogates for Discrete-Time LTP Systems"
   authors: "**Onurcan Yılmaz**, İsmail Uyanık"
-  venue: "Accepted for publication in Signal, Image and Video Processing"
+  venue: "Accepted for publication in Signal, Image and Video Processing · Preprint on Research Square, 2026"
   year: 2026
   type: preprint
   author_position: 1
   badge: "SIVP · Preprint"
   links:
-    preprint: "/assets/pdf/floquet-form-surrogates-preprint.pdf"
+    preprint: "https://doi.org/10.21203/rs.3.rs-11242964/v1"
 
 - title: "A Unified Framework for Identifying Floquet-Equivalent Models of Linear Discrete-Time Periodic Systems"
   authors: "**Onurcan Yılmaz**, Serkan Sarıtaş, M. Mert Ankaralı, İsmail Uyanık"
@@ -73,8 +73,6 @@
   type: preprint
   author_position: 1
   badge: "IFAC WC 2026 · Preprint"
-  links:
-    preprint: "/assets/pdf/ifac2026-floquet-equivalent-models.pdf"
 
 - title: "Real-Time Decomposition of Active Sensing and Tracking Motions via a Structure-Aware Filtering Framework"
   authors: "Emin Yusuf Aydın, **Onurcan Yılmaz**, Mustafa Öztürk, Hasan Doğan, İsmail Uyanık"
@@ -83,8 +81,6 @@
   type: preprint
   author_position: 2
   badge: "IFAC WC 2026 · Preprint"
-  links:
-    preprint: "/assets/pdf/ifac2026-active-sensing-decomposition.pdf"
 
 - title: "An Embedded Coupled-Motor Platform for Reproducible Experiments on Linear Time-Periodic Systems"
   authors: "Sudenur Karaçam, **Onurcan Yılmaz**, İsmail Uyanık"
@@ -93,8 +89,6 @@
   type: preprint
   author_position: 2
   badge: "IFAC WC 2026 · Preprint"
-  links:
-    preprint: "/assets/pdf/ifac2026-coupled-motor-ltp-platform.pdf"
 
 - title: "A Unified Framework for Identifying Floquet-Equivalent Models of Linear Discrete-Time Periodic Systems"
   authors: "**Onurcan Yılmaz**, İsmail Uyanık"

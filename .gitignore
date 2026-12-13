@@ -31,3 +31,8 @@ assets/pdf/*.aux
 assets/pdf/*.log
 assets/pdf/*.out
 assets/pdf/*.synctex.gz
+
+# Manuscript / preprint PDFs must never be hosted in this public repo
+# (list them in _data/publications.yml by name, link a public DOI at most)
+assets/pdf/ifac2026-*.pdf
+assets/pdf/*-preprint.pdf

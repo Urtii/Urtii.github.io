@@ -47,8 +47,7 @@ urtii.github.io/
 │   │   └── profile.jpg      # Profile photo
 │   └── pdf/
 │       ├── cv.pdf                # CV, linked from the "View CV" nav button
-│       ├── trc2026-poster.pdf    # Poster PDF linked from a publications entry
-│       └── ifac2026-*.pdf, *-preprint.pdf   # Preprint PDFs, linked via `links.preprint`
+│       └── trc2026-poster.pdf    # Poster PDF linked from a publications entry
 │
 ├── index.md                 # Home page (bio text)
 ├── publications.md          # Publications page (papers, abstracts, posters, thesis)
@@ -129,7 +128,7 @@ block, newest entries at the top of their year group:
   links:
     paper:  "https://doi.org/xx.xxxx/xxxxx"
     code:   "https://github.com/you/repo"
-    preprint: "/assets/pdf/your-preprint.pdf"   # optional, e.g. a local PDF
+    preprint: "https://doi.org/xx.xxxx/xxxxx"   # optional, a public preprint DOI/URL (not a local PDF)
     poster: "/assets/pdf/your-poster.pdf"   # optional, e.g. a local PDF
     slides: "https://link-to-slides.com"    # optional
 ```
@@ -150,11 +149,15 @@ block, newest entries at the top of their year group:
   an entry with no `author_position` goes last in its group. This ordering is
   handled entirely in `publications.md`'s Liquid template; each card is
   rendered by `_includes/publication.html`.
-- **Preprints:** put the PDF in `assets/pdf/` and link it with
-  `links.preprint` (the button reads "Preprint"). A good badge is
-  `"IFAC WC 2026 · Preprint"` or just `"Preprint"`. When the paper is
-  published, change `type` to `conference`/`journal`, update `venue` and
-  `badge`, add the DOI under `links.paper`, and keep the `preprint` link.
+- **Preprints:** list them by title/authors/venue, and add `links.preprint`
+  (the button reads "Preprint") only when there is a public DOI or
+  preprint-server URL (e.g. Research Square). **Never commit manuscript PDFs
+  to this repo.** It is public and git history can't be reliably unpublished;
+  `.gitignore` blocks `assets/pdf/ifac2026-*.pdf` and `assets/pdf/*-preprint.pdf`
+  as a safety net. A good badge is `"IFAC WC 2026 · Preprint"` or just
+  `"Preprint"`. When the paper is published, change `type` to
+  `conference`/`journal`, update `venue` and `badge`, and add the DOI under
+  `links.paper`.
   The CV (`assets/pdf/cv.tex`, local-only) has a matching **PREPRINTS**
   section — rebuild `cv.pdf` after editing it.
 - `badge`, and every key under `links` (`paper`, `preprint`, `code`, `poster`, `slides`)
