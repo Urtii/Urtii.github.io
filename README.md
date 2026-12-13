@@ -149,7 +149,10 @@ block, newest entries at the top of their year group:
   an entry with no `author_position` goes last in its group. This ordering is
   handled entirely in `publications.md`'s Liquid template; each card is
   rendered by `_includes/publication.html`.
-- **Preprints:** list them by title/authors/venue, and add `links.preprint`
+- **Preprints** (`type: preprint`) is the bucket for work that is accepted or
+  presented but not yet formally published (IFAC WC, TOK, a journal paper in
+  press), whether or not a preprint file exists. List them by
+  title/authors/venue, and add `links.preprint`
   (the button reads "Preprint") only when there is a public DOI or
   preprint-server URL (e.g. Research Square). **Never commit manuscript PDFs
   to this repo.** It is public and git history can't be reliably unpublished;
@@ -160,6 +163,9 @@ block, newest entries at the top of their year group:
   `links.paper`.
   The CV (`assets/pdf/cv.tex`, local-only) has a matching **PREPRINTS**
   section — rebuild `cv.pdf` after editing it.
+- **Turkish-language papers** (SIU, TOK): use the English title as `title` and
+  say "paper in Turkish" in `venue` (add the Turkish title there too when it
+  helps). The CV marks them "In Turkish".
 - `badge`, and every key under `links` (`paper`, `preprint`, `code`, `poster`, `slides`)
   are optional — omit any field you don't need and its corresponding button
   will not appear. `poster`/`slides` work for any `type`, not just

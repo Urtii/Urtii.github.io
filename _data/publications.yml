@@ -7,8 +7,10 @@
 #   are not filterable — they always render regardless of checkbox state.
 #   Within each year, entries are grouped by type in a fixed priority
 #   order: thesis > journal > conference > preprint > abstract > poster.
-#   When a preprint is published, switch its type to conference/journal,
-#   update venue + badge, add the DOI under `paper`, and keep `preprint`.
+#   "preprint" = accepted/presented but not yet formally published (IFAC WC,
+#   TOK, a journal paper in press). When it is published, switch its type to
+#   conference/journal, update venue + badge, and add the DOI or proceedings
+#   URL under `paper`.
 #
 # author_position: 1-indexed position of Onurcan Yılmaz in `authors`.
 #   Within the same type (and year), lower author_position sorts first.
@@ -38,7 +40,7 @@
 
 - title: "Floquet-Based Periodic Matrix Reconstruction in Discrete-Time LTP Systems"
   authors: "**Onurcan Yılmaz**, İsmail Uyanık"
-  venue: "2026 34th Signal Processing and Communications Applications Conference (SIU), İstanbul, Türkiye"
+  venue: "2026 34th Signal Processing and Communications Applications Conference (SIU), İstanbul, Türkiye (paper in Turkish)"
   year: 2026
   type: conference
   author_position: 1
@@ -48,7 +50,7 @@
 
 - title: "Structure-Aware Filtering for Real-Time Separation of Active-Sensing and Tracking Motions"
   authors: "Emin Yusuf Aydın, **Onurcan Yılmaz**, İsmail Uyanık, Mustafa Öztürk"
-  venue: "2026 34th Signal Processing and Communications Applications Conference (SIU), İstanbul, Türkiye"
+  venue: "2026 34th Signal Processing and Communications Applications Conference (SIU), İstanbul, Türkiye (paper in Turkish)"
   year: 2026
   type: conference
   author_position: 2
@@ -89,6 +91,18 @@
   type: preprint
   author_position: 2
   badge: "IFAC WC 2026 · Preprint"
+
+# TOK 2026 camera-ready: listed by name only. When the proceedings PDF/DOI is
+# public, change `type` to conference, drop "· Preprint" from the badge, and add
+# `links: paper: "<that URL>"` (plus city/pages in `venue`).
+# Do not host the camera-ready PDF in this repo.
+- title: "An Embedded Coupled-Motor Platform for Reproducible Experiments on LTP Systems"
+  authors: "Sudenur Karaçam, **Onurcan Yılmaz**, Ece Demir, İsmail Uyanık"
+  venue: "Accepted at TOK 2026, Automatic Control National Congress (paper in Turkish; Turkish title: LTP Sistemlerde Tekrarlanabilir Deneyler İçin Gömülü Eşlenmiş Motor Platformu)"
+  year: 2026
+  type: preprint
+  author_position: 2
+  badge: "TOK 2026 · Preprint"
 
 - title: "A Unified Framework for Identifying Floquet-Equivalent Models of Linear Discrete-Time Periodic Systems"
   authors: "**Onurcan Yılmaz**, İsmail Uyanık"
